@@ -1,0 +1,291 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="arena">
+    <physics name="1ms" type="ode">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.6 0.7 0.8 1</background>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="tanah_luar">
+      <static>true</static>
+      <pose>0.0000 0.0000 -0.0100 0 0 0.0000</pose>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>6 4</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>6 4</size></plane></geometry><material><ambient>0.35 0.35 0.35 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="lantai">
+      <static>true</static>
+      <pose>0.0000 0.0000 -0.0050 0 0 0.0000</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>3.0000 1.5000 0.0100</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>3.0000 1.5000 0.0100</size></box></geometry><material><ambient>0.92 0.92 0.92 1</ambient><diffuse>0.92 0.92 0.92 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="dinding">
+      <static>true</static>
+      <link name="link">
+        <collision name="c_atas"><pose>0.0000 0.7600 0.0500 0 0 0</pose><geometry><box><size>3.0400 0.0200 0.1000</size></box></geometry></collision>
+        <visual name="v_atas"><pose>0.0000 0.7600 0.0500 0 0 0</pose><geometry><box><size>3.0400 0.0200 0.1000</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <collision name="c_bawah"><pose>0.0000 -0.7600 0.0500 0 0 0</pose><geometry><box><size>3.0400 0.0200 0.1000</size></box></geometry></collision>
+        <visual name="v_bawah"><pose>0.0000 -0.7600 0.0500 0 0 0</pose><geometry><box><size>3.0400 0.0200 0.1000</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <collision name="c_kiri"><pose>-1.5100 0.0000 0.0500 0 0 0</pose><geometry><box><size>0.0200 1.5000 0.1000</size></box></geometry></collision>
+        <visual name="v_kiri"><pose>-1.5100 0.0000 0.0500 0 0 0</pose><geometry><box><size>0.0200 1.5000 0.1000</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <collision name="c_kanan"><pose>1.5100 0.0000 0.0500 0 0 0</pose><geometry><box><size>0.0200 1.5000 0.1000</size></box></geometry></collision>
+        <visual name="v_kanan"><pose>1.5100 0.0000 0.0500 0 0 0</pose><geometry><box><size>0.0200 1.5000 0.1000</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_hijau_1">
+      <static>true</static>
+      <pose>-0.1125 0.5915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_merah_1">
+      <static>true</static>
+      <pose>-0.1125 0.3915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_hijau_2">
+      <static>true</static>
+      <pose>-0.0175 0.5915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_merah_2">
+      <static>true</static>
+      <pose>-0.0175 0.3915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_hijau_3">
+      <static>true</static>
+      <pose>0.0775 0.5915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_merah_3">
+      <static>true</static>
+      <pose>0.0775 0.3915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_hijau_4">
+      <static>true</static>
+      <pose>0.1675 0.5915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_merah_4">
+      <static>true</static>
+      <pose>0.1675 0.3915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_1a">
+      <static>true</static>
+      <pose>0.425 -0.1735 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_1b">
+      <static>true</static>
+      <pose>0.625 -0.1735 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_2a">
+      <static>true</static>
+      <pose>0.375 -0.0135 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_2b">
+      <static>true</static>
+      <pose>0.575 -0.0135 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_3a">
+      <static>true</static>
+      <pose>0.44 0.1315 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_3b">
+      <static>true</static>
+      <pose>0.64 0.1315 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_4a">
+      <static>true</static>
+      <pose>-0.61 0.2515 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_4b">
+      <static>true</static>
+      <pose>-0.41 0.2515 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_5a">
+      <static>true</static>
+      <pose>-0.6855 0.0915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_5b">
+      <static>true</static>
+      <pose>-0.4855 0.0915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_6a">
+      <static>true</static>
+      <pose>-0.6975 -0.0585 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_samping_6b">
+      <static>true</static>
+      <pose>-0.4975 -0.0585 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_start_1">
+      <static>true</static>
+      <pose>0.64 -0.4915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_start_2">
+      <static>true</static>
+      <pose>0.64 -0.5415 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="bola_start_3">
+      <static>true</static>
+      <pose>0.64 -0.5915 0.015 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><sphere><radius>0.0150</radius></sphere></geometry></collision>
+        <visual name="v"><geometry><sphere><radius>0.0150</radius></sphere></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="kotak_start">
+      <static>true</static>
+      <pose>0.6975 -0.5415 0.002 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.0750 0.1000 0.0040</size></box></geometry><material><ambient>0.0 0.2 0.9 1</ambient><diffuse>0.0 0.2 0.9 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="kotak_biru">
+      <static>true</static>
+      <pose>-0.4825 -0.3485 0.002 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.0800 0.0400 0.0040</size></box></geometry><material><ambient>0.0 0.2 0.9 1</ambient><diffuse>0.0 0.2 0.9 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="kotak_hijau">
+      <static>true</static>
+      <pose>-0.3487 -0.4972 0.002 0 0 0</pose>
+      <link name="link">
+        
+        <visual name="v"><geometry><box><size>0.0800 0.0400 0.0040</size></box></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="overhead_camera">
+      <static>true</static>
+      <pose>0 0 2.00 0 1.5708 1.5708</pose>
+      <link name="link">
+        <visual name="cam_body">
+          <geometry><box><size>0.15 0.15 0.1</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
+        </visual>
+        <sensor name="overhead_cam" type="camera">
+          <camera>
+            <horizontal_fov>1.500</horizontal_fov>
+            <image><width>1280</width><height>960</height></image>
+            <clip><near>0.1</near><far>20</far></clip>
+          </camera>
+          <always_on>true</always_on>
+          <update_rate>5</update_rate>
+          <topic>overhead_camera/image_raw</topic>
+        </sensor>
+      </link>
+    </model>
+    <model name="photobooth_camera">
+      <static>true</static>
+      <pose>-0.4156 -0.4228 0.5 0 1.5708 1.5708</pose>
+      <link name="link">
+      </link>
+    </model>
+  </world>
+</sdf>

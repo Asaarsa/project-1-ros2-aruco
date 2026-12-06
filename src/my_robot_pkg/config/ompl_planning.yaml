@@ -1,0 +1,15 @@
+move_group:
+  ros__parameters:
+    planning_pipelines:
+      pipeline_names: ["ompl"]
+    ompl:
+      planning_plugins: ["ompl_interface/OMPLPlanner"]
+      request_adapters: ["default_planning_request_adapters/ResolveConstraintFrames", "default_planning_request_adapters/ValidateWorkspaceBounds", "default_planning_request_adapters/CheckStartStateBounds", "default_planning_request_adapters/CheckStartStateCollision"]
+      response_adapters: ["default_planning_response_adapters/AddTimeOptimalParameterization"]
+      arm:
+        planner_configs: ["RRTConnectkConfigDefault"]
+        projection_evaluator: "joints(joint1,joint2)"
+      planner_configs:
+        RRTConnectkConfigDefault:
+          type: "geometric::RRTConnect"
+          range: 0.0

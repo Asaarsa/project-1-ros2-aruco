@@ -1,0 +1,268 @@
+<?xml version="1.0"?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Badan robot 9 cm x 5 cm x 3 cm. base_link berada di tinggi sumbu roda (1.5 cm dari lantai) -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.09 0.05 0.03"/>
+      </geometry>
+      <material name="badan_abu">
+        <color rgba="0.75 0.75 0.78 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.09 0.05 0.03"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.012" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.0000425" iyy="0.0001125" izz="0.0001325" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <!-- Pelat marker ArUco di atas robot (tanpa collision, boleh sedikit lebih lebar dari badan) -->
+  <link name="marker_plate">
+    <visual>
+      <geometry>
+        <box size="0.056 0.056 0.002"/>
+      </geometry>
+      <material name="marker_putih">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="marker_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="marker_plate"/>
+    <origin xyz="-0.004 0 0.028" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="marker_plate">
+    <visual>
+      <material>
+        <ambient>1 1 1 1</ambient>
+        <diffuse>1 1 1 1</diffuse>
+        <pbr>
+          <metal>
+            <albedo_map>/home/asaarsa/Downloads/ros2_ws/install/my_robot_pkg/share/my_robot_pkg/worlds/textures/aruco_marker_0.png</albedo_map>
+          </metal>
+        </pbr>
+      </material>
+    </visual>
+  </gazebo>
+
+  <!-- Kamera depan: di muka badan, sedikit menunduk (0.25 rad), topik camera/image_raw -->
+  <link name="camera_link">
+    <visual>
+      <origin xyz="-0.004 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.008 0.02 0.012"/>
+      </geometry>
+      <material name="kamera_hitam">
+        <color rgba="0.05 0.05 0.05 1"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.0000001" iyy="0.0000001" izz="0.0000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.047 0 0.020" rpy="0 0.25 0"/>
+  </joint>
+  <gazebo reference="camera_link">
+    <sensor name="camera_sensor" type="camera">
+      <camera>
+        <horizontal_fov>1.4</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>5.0</far>
+        </clip>
+      </camera>
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>
+      <visualize>false</visualize>
+      <topic>camera/image_raw</topic>
+    </sensor>
+  </gazebo>
+
+  <!-- LED biru (kiri) dan LED hijau (kanan), bagian depan atas, saat ini mati -->
+  <link name="led_biru">
+    <visual>
+      <geometry>
+        <sphere radius="0.006"/>
+      </geometry>
+      <material name="led_biru_mati">
+        <color rgba="0.15 0.15 0.15 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="led_biru_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="led_biru"/>
+    <origin xyz="0.037 0.015 0.030" rpy="0 0 0"/>
+  </joint>
+
+  <link name="led_hijau">
+    <visual>
+      <geometry>
+        <sphere radius="0.006"/>
+      </geometry>
+      <material name="led_hijau_mati">
+        <color rgba="0.15 0.15 0.15 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="led_hijau_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="led_hijau"/>
+    <origin xyz="0.037 -0.015 0.030" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Roda kiri dan kanan: radius 1.5 cm, lebar 0.6 cm, sisi luar rata dengan badan (lebar total 5 cm) -->
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.015" length="0.006"/>
+      </geometry>
+      <material name="roda_hitam">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.015" length="0.006"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.03"/>
+      <inertia ixx="0.0000018" iyy="0.0000018" izz="0.0000034" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0.0 0.022 0.0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.015" length="0.006"/>
+      </geometry>
+      <material name="roda_hitam">
+        <color rgba="0 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.015" length="0.006"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.03"/>
+      <inertia ixx="0.0000018" iyy="0.0000018" izz="0.0000034" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0.0 -0.022 0.0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <!-- Roda bantu depan dan belakang (tanpa gesekan) -->
+  <link name="caster_front">
+    <visual>
+      <geometry>
+        <sphere radius="0.007"/>
+      </geometry>
+      <material name="caster_abu">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.007"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.0000001" iyy="0.0000001" izz="0.0000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="caster_front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_front"/>
+    <origin xyz="0.035 0.0 -0.008" rpy="0 0 0"/>
+  </joint>
+
+  <link name="caster_back">
+    <visual>
+      <geometry>
+        <sphere radius="0.007"/>
+      </geometry>
+      <material name="caster_abu">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.007"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.0000001" iyy="0.0000001" izz="0.0000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="caster_back_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_back"/>
+    <origin xyz="-0.035 0.0 -0.008" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="caster_front">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="caster_back">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- Penggerak diferensial dan joint state -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.044</wheel_separation>
+      <wheel_radius>0.015</wheel_radius>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+    <plugin filename="libgz-sim-joint-state-publisher-system.so"
+            name="gz::sim::systems::JointStatePublisher">
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <topic>joint_states</topic>
+      <update_rate>30</update_rate>
+    </plugin>
+  </gazebo>
+
+</robot>
